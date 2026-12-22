@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="nbgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b0d8c"/>
+      <stop offset="55%" stop-color="#2a0866"/>
+      <stop offset="100%" stop-color="#4c0d52"/>
+    </linearGradient>
+    <linearGradient id="nbgText" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dcd4f8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#nbgBg)"/>
+  <text
+    x="64"
+    y="74"
+    text-anchor="middle"
+    font-family="'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif"
+    font-size="40"
+    font-weight="800"
+    letter-spacing="-1.5"
+    fill="url(#nbgText)"
+  >NBG</text>
+  <path d="M36 92 L58 92 L72 82 L90 88" fill="none" stroke="#c4b5fd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

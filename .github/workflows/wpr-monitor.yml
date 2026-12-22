@@ -1,0 +1,50 @@
+name: M5 WPR(42) Telegram Alert (24/7)
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wpr-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Restore monitor state
+        id: state_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .data/wpr-monitor-state.json
+          key: wpr-state-${{ github.run_id }}
+          restore-keys: |
+            wpr-state-
+
+      - name: Check M5 WPR(42) and send Telegram alerts
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WPR_STATE_FILE: .data/wpr-monitor-state.json
+        run: node scripts/wpr-monitor.mjs
+
+      - name: Save monitor state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .data/wpr-monitor-state.json
+          key: wpr-state-${{ github.run_id }}

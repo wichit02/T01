@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NBG — CISD M30 &amp; WPR(14) M5 Alert</title>
+    <meta name="description" content="NBG ระบบเฝ้ากราฟ US100, BTCUSD และ XAUUSD CISD M30 และ Williams' Percent Range (14) M5 ย่อตามเทรนด์ CISD M30 แบบ Real-Time แจ้งเตือนเข้ามือถือและ Telegram ทันที" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="NBG" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta property="og:title" content="NBG — CISD M30 &amp; WPR(14) M5 Alert" />
+    <meta property="og:description" content="NBG ระบบเฝ้ากราฟ US100, BTCUSD และ XAUUSD CISD M30 และ Williams' Percent Range (14) M5 ย่อตามเทรนด์ CISD M30 แบบ Real-Time แจ้งเตือนเข้ามือถือและ Telegram ทันที" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('cst-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#070b14');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#f6f8fb] text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900 dark:bg-[#070b14] dark:text-slate-100 dark:selection:bg-blue-900/60 dark:selection:text-blue-100 transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
